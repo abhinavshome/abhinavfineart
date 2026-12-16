@@ -1,0 +1,32 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { PAINTINGS } from '../../data/paintings.js';
+import { img, slug, price, mail } from '../../data/util.js';
+export const getStaticPaths = () => PAINTINGS.map((p, i) => ({ params: { slug: slug(p.title) }, props: { i } }));
+const { i } = Astro.props;
+const p = PAINTINGS[i];
+const go = n => `/painting/${slug(PAINTINGS[(i + n + PAINTINGS.length) % PAINTINGS.length].title)}/`;
+const big = await getImage({ src: img(p) });
+---
+<Base title={p.title} description={`${p.title}: ${p.medium}, ${p.size}. ${p.note}`} image={big.src}>
+  <div class="detail">
+    <div class="frame"><div class="zoom"><Image src={img(p)} width={900} alt={`${p.title}, ${p.medium}`} loading="eager" /></div></div>
+    <div>
+      <div class="arrows"><a class="btn" href={go(-1)}>Previous</a><a class="btn" href={go(1)}>Next</a></div>
+      <h1>{p.title}</h1>
+      <p><b>Price:</b> {price(p)}</p><p><b>Medium:</b> {p.medium}</p><p><b>Size:</b> {p.size}</p>
+      {p.status === 'Sold' ? <p>This painting has been sold.</p> : <a class="btn buy" href={mail('I would like to buy: ' + p.title)}>Contact me to buy</a>}
+      <p>{p.note}</p>
+    </div>
+  </div>
+  <dialog onclick="this.close()"><img src={big.src} alt={p.title} loading="lazy" /></dialog>
+</Base>
+<script>
+  const z = document.querySelector('.zoom') as HTMLElement;
+  z.onmousemove = e => {
+    const r = z.getBoundingClientRect();
+    (z.firstElementChild as HTMLElement).style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
+  };
+  z.onclick = () => document.querySelector('dialog')!.showModal();
+</script>

@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { cats, inCat, img, slug } from '../data/util.js';
+---
+<Base>
+  <div class="tiles">
+    {cats.filter(c => inCat(c).length).map(c => (
+      <a class="frame" href={`/gallery/${slug(c)}/`}><Image src={img(inCat(c)[0])} width={500} alt={`${c} paintings`} />{c}</a>
+    ))}
+  </div>
+</Base>

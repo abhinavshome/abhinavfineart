@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import { EMAIL } from '../data/paintings.js';
+import { mail } from '../data/util.js';
+---
+<Base title="Contact"><div class="text" style="text-align:center"><h1>Contact</h1><p>To buy a painting or ask about one, write to me.</p><a class="btn buy" href={mail('Hello')}>{EMAIL}</a></div></Base>
