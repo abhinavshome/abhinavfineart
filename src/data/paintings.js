@@ -13,6 +13,16 @@ export const PAINTINGS = [
     status: "Available", 
     note: "A few words about this painting."
   },
+  {
+    title: "Blue Jeans",
+    category: "Humans",
+    image: "blue-jeans.jpg", 
+    medium: "Watercolor on paper", 
+    size: "15 × 11 in", 
+    price: "₹5,000", 
+    status: "Sold", 
+    note: "A few words about this painting."
+  },
   { 
     title: "Chilling Dog", 
     category: "Animals", 
@@ -43,12 +53,32 @@ export const PAINTINGS = [
     status: "Available", 
     note: "A few words about this painting." 
   },
+  { 
+    title: "Goat", 
+    category: "Animals", 
+    image: "goat.jpg", 
+    medium: "Watercolor on paper", 
+    size: "15 x 11 in", 
+    price: "₹1,900", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Racoon", 
+    category: "Animals", 
+    image: "racoon.png", 
+    medium: "Watercolor on paper", 
+    size: "7.5 x 11 in", 
+    price: "₹1,200", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
   { title: "Man Reading Newspaper", category: "Humans", image: "man-newspaper.jpg", medium: "Watercolor on paper", size: "15 × 10 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
   { title: "Salsa", category: "Humans", image: "salsa.jpeg", medium: "Watercolor on paper", size: "11 x 15 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
   { title: "Yellow Rocks", category: "Landscape", image: "yellow-rocks.png", medium: "Watercolor on paper", size: "11 x 7.5 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
   { title: "Chickens in the Yard", category: "Animals", image: "chickens.png", medium: "Watercolor on paper", size: "11.7 x 8.3 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
   { 
-    title: "Squirells", 
+    title: "Squirell", 
     category: "Animals", 
     image: "squirell.jpg", 
     medium: "Watercolor on paper", 
