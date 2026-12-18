@@ -1,4 +1,4 @@
-export const EMAIL = "hello@abhinavfineart.com";
+export const EMAIL = "kabhinav.iitg@gmail.com";
 export const ABOUT = "Write a short introduction about yourself and your painting here.";
 
 // Newest first. Each new category name creates a new tile on the home page.
