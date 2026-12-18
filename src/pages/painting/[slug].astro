@@ -1,32 +1,129 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import frameImg from '../../assets/frame.png';
 import { PAINTINGS } from '../../data/paintings.js';
 import { img, slug, price, mail } from '../../data/util.js';
 export const getStaticPaths = () => PAINTINGS.map((p, i) => ({ params: { slug: slug(p.title) }, props: { i } }));
 const { i } = Astro.props;
 const p = PAINTINGS[i];
 const go = n => `/painting/${slug(PAINTINGS[(i + n + PAINTINGS.length) % PAINTINGS.length].title)}/`;
-const big = await getImage({ src: img(p) });
+const pImg = img(p);
+const big = await getImage({ src: pImg });
+const frameBg = await getImage({ src: frameImg, width: 1400, format: 'webp' });
+const framedRatio = +(1 / (0.252 + 0.639 * (pImg.height / pImg.width))).toFixed(4);
 ---
 <Base title={p.title} description={`${p.title}: ${p.medium}, ${p.size}. ${p.note}`} image={big.src}>
   <div class="detail">
-    <div class="frame"><div class="zoom"><Image src={img(p)} width={900} alt={`${p.title}, ${p.medium}`} loading="eager" /></div></div>
+    <div class="frame"><div class="zoom"><Image src={pImg} width={900} alt={`${p.title}, ${p.medium}`} loading="eager" /></div></div>
     <div>
       <div class="arrows"><a class="btn" href={go(-1)}>Previous</a><a class="btn" href={go(1)}>Next</a></div>
       <h1>{p.title}</h1>
-      <p><b>Price:</b> {price(p)}</p><p><b>Medium:</b> {p.medium}</p><p><b>Size:</b> {p.size}</p>
+      <p><b>Price:</b> <span style={{color: price(p) == 'SOLD' ? '#ef7373': ''}}>{price(p)}</span></p><p><b>Medium:</b> {p.medium}</p><p><b>Size:</b> {p.size}</p>
       {p.status === 'Sold' ? <p>This painting has been sold.</p> : <a class="btn buy" href={mail('I would like to buy: ' + p.title)}>Contact me to buy</a>}
       <p>{p.note}</p>
     </div>
   </div>
-  <dialog onclick="this.close()"><img src={big.src} alt={p.title} loading="lazy" /></dialog>
+  <dialog class="lb" aria-label="Painting preview">
+    <div class="lb-body">
+      <button type="button" class="lb-nav" data-dir="-1" aria-label="Previous view">&#8249;</button>
+      <div class="lb-stage" style={`--framed-ratio: ${framedRatio}`}>
+        <div class="frame" style={`--frame-url: url(${frameBg.src})`}><img src={big.src} alt={p.title} loading="lazy" /></div>
+      </div>
+      <button type="button" class="lb-nav" data-dir="1" aria-label="Next view">&#8250;</button>
+    </div>
+    <div class="lb-bar">
+      <span class="lb-cap"></span>
+      <button type="button" class="lb-close" aria-label="Close lightbox">&times;</button>
+    </div>
+  </dialog>
 </Base>
+<style>
+  .lb { cursor: default; margin: auto; overflow: visible; }
+  .lb-body { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .lb-stage { cursor: zoom-out; }
+  .lb-stage.is-framed { container-type: inline-size; width: min(80vw, calc(84vh * var(--framed-ratio))); }
+  .lb .frame:not(.framed) { border: 0; padding: 0; background: none; }
+  .lb .frame:not(.framed) img { max-width: 80vw; max-height: 84vh; width: auto; }
+  .lb .frame.framed {
+    position: relative;
+    padding: 0;
+    background: #eff2f2;
+    background-clip: padding-box;
+    border-style: solid;
+    border-color: transparent;
+    border-width: 14.5cqw 17.5cqw 10.7cqw 18.6cqw;
+    border-image: var(--frame-url) 20.3% 17.5% 14.9% 18.6% stretch;
+  }
+  .lb .frame.framed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 1px 4px #0004;
+    pointer-events: none;
+  }
+  .lb .frame.framed img { width: 100%; max-width: none; max-height: none; }
+  .lb-nav, .lb-close {
+    background: #0008;
+    color: #fff;
+    border: 1px solid #fff4;
+    border-radius: 999px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.5rem;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lb-nav:hover, .lb-close:hover { background: #000c; border-color: #fff9; }
+  .lb-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; color: #fff; font-size: .95rem; }
+  .lb-close { width: 30px; height: 30px; font-size: 1.2rem; }
+  @media (max-width: 760px) {
+    .lb-body { gap: 6px; }
+    .lb-stage.is-framed { width: min(76vw, calc(80vh * var(--framed-ratio))); }
+    .lb .frame:not(.framed) img { max-width: 76vw; max-height: 80vh; }
+    .lb-nav { width: 32px; height: 32px; font-size: 1.3rem; }
+  }
+</style>
 <script>
   const z = document.querySelector('.zoom') as HTMLElement;
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lb')!;
+  const lbStage = dlg.querySelector<HTMLElement>('.lb-stage')!;
+  const lbFrame = dlg.querySelector<HTMLElement>('.frame')!;
+  const lbCap = dlg.querySelector<HTMLElement>('.lb-cap')!;
+  let lbFramed = false;
+
+  const renderLb = () => {
+    lbStage.classList.toggle('is-framed', lbFramed);
+    lbFrame.classList.toggle('framed', lbFramed);
+    lbCap.textContent = lbFramed ? 'Framed · 2 / 2' : 'Unframed · 1 / 2';
+  };
+
   z.onmousemove = e => {
     const r = z.getBoundingClientRect();
     (z.firstElementChild as HTMLElement).style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
   };
-  z.onclick = () => document.querySelector('dialog')!.showModal();
+  z.onclick = () => {
+    lbFramed = false;
+    renderLb();
+    dlg.showModal();
+  };
+
+  dlg.querySelectorAll<HTMLButtonElement>('.lb-nav').forEach(b => b.onclick = () => {
+    lbFramed = !lbFramed;
+    renderLb();
+  });
+  lbStage.onclick = () => dlg.close();
+  dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  window.addEventListener('keydown', e => {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      lbFramed = !lbFramed;
+      renderLb();
+    }
+  });
 </script>

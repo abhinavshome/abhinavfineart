@@ -10,7 +10,7 @@ const list = inCat(c);
   <h1>{c}</h1><p class="sub">{list.length} works</p>
   <div class="masonry">
     {list.map(p => (
-      <a class="item" href={`/painting/${slug(p.title)}/`}><span class="frame"><Image src={img(p)} width={500} alt={p.title} /></span><p>{p.title}<br />{price(p)}</p></a>
+      <a class="item" href={`/painting/${slug(p.title)}/`}><span class="frame"><Image src={img(p)} width={500} alt={p.title} /></span><p>{p.title}<br /><span style={{color: price(p) == 'SOLD' ? '#ef7373': ''}}>{price(p)}</span></p></a>
     ))}
   </div>
 </Base>

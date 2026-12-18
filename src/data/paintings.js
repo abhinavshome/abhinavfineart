@@ -3,14 +3,139 @@ export const ABOUT = "Write a short introduction about yourself and your paintin
 
 // Newest first. Each new category name creates a new tile on the home page.
 export const PAINTINGS = [
-  { title: "Sample 1", category: "Still Life", image: "sample-1.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 2", category: "Landscape", image: "sample-2.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 3", category: "Animals", image: "sample-3.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 4", category: "People", image: "sample-4.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Sold", note: "A few words about this painting." },
-  { title: "Sample 5", category: "Flowers", image: "sample-5.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 6", category: "Still Life", image: "sample-6.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 7", category: "Landscape", image: "sample-7.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 8", category: "Animals", image: "sample-8.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 9", category: "People", image: "sample-9.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
-  { title: "Sample 10", category: "Flowers", image: "sample-10.webp", medium: "Oil on canvas", size: "12 × 12 in", price: "₹5,000", status: "Available", note: "A few words about this painting." },
+  {
+    title: "Paper Boat",
+    category: "Humans",
+    image: "paper-boat.png", 
+    medium: "Watercolor on paper", 
+    size: "15 × 11 in", 
+    price: "₹5,000", 
+    status: "Available", 
+    note: "A few words about this painting."
+  },
+  { 
+    title: "Chilling Dog", 
+    category: "Animals", 
+    image: "dog.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7 × 5 in", 
+    price: "₹1,250", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Deers Playing", 
+    category: "Animals", 
+    image: "deers.png", 
+    medium: "Watercolor on paper", 
+    size: "10 x 7 in", 
+    price: "₹2,100", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Lioness", 
+    category: "Animals", 
+    image: "lioness.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7 x 5 in", 
+    price: "₹1,200", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { title: "Man Reading Newspaper", category: "Humans", image: "man-newspaper.jpg", medium: "Watercolor on paper", size: "15 × 10 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
+  { title: "Salsa", category: "Humans", image: "salsa.jpeg", medium: "Watercolor on paper", size: "11 x 15 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
+  { title: "Yellow Rocks", category: "Landscape", image: "yellow-rocks.png", medium: "Watercolor on paper", size: "11 x 7.5 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
+  { title: "Chickens in the Yard", category: "Animals", image: "chickens.png", medium: "Watercolor on paper", size: "11.7 x 8.3 in", price: "₹2,100", status: "Available", note: "A few words about this painting." },
+  { 
+    title: "Squirells", 
+    category: "Animals", 
+    image: "squirell.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7.5 x 11 in", 
+    price: "₹2,100", 
+    status: "Sold", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Sleeping Kitty", 
+    category: "Animals", 
+    image: "cat.png", 
+    medium: "Watercolor on paper", 
+    size: "11.7 x 8.3 in", 
+    price: "₹2,100", 
+    status: "Sold", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Dog smile", 
+    category: "Animals", 
+    image: "dog.png", 
+    medium: "Watercolor on paper", 
+    size: "11.7 x 8.3 in", 
+    price: "₹1,600", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Seagulls", 
+    category: "Animals", 
+    image: "seagulls.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7 x 5 in", 
+    price: "₹1,600", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Baby Shoes", 
+    category: "Still Life", 
+    image: "baby-shoes.png", 
+    medium: "Watercolor on paper", 
+    size: "8.3 x 5.8 in", 
+    price: "₹1,600", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Telephone", 
+    category: "Still Life", 
+    image: "telephone.jpg", 
+    medium: "Watercolor on paper", 
+    size: "8.3 x 5.8 in", 
+    price: "₹1,600", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Eggplants", 
+    category: "Still Life", 
+    image: "eggplants.png", 
+    medium: "Watercolor on paper", 
+    size: "7 x 5 in", 
+    price: "₹1,600", 
+    status: "Sold", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Grapes", 
+    category: "Still Life", 
+    image: "grapes.png", 
+    medium: "Watercolor on paper", 
+    size: "6 x 4 in", 
+    price: "₹1,600", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Wash basin", 
+    category: "Still Life", 
+    image: "wash-basin.png", 
+    medium: "Watercolor on paper", 
+    size: "4.1 x 5.8 in", 
+    price: "₹1,400", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+
 ];
