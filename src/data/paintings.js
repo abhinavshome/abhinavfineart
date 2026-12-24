@@ -40,7 +40,17 @@ export const PAINTINGS = [
     image: "deers.png", 
     medium: "Watercolor on paper", 
     size: "10 x 7 in", 
-    price: "₹2,100", 
+    price: "₹1,800", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
+    title: "Baby Cow", 
+    category: "Animals", 
+    image: "baby-cow.jpg", 
+    medium: "Watercolor on paper", 
+    size: "10 x 7.5 in", 
+    price: "₹1,500", 
     status: "Available", 
     note: "A few words about this painting." 
   },
