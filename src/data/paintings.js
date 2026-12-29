@@ -55,6 +55,16 @@ export const PAINTINGS = [
     note: "A few words about this painting." 
   },
   { 
+    title: "We Time", 
+    category: "Animals", 
+    image: "we-time.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7 x 5 in", 
+    price: "₹900", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
     title: "Lioness", 
     category: "Animals", 
     image: "lioness.jpg", 
@@ -164,7 +174,7 @@ export const PAINTINGS = [
     image: "grapes.png", 
     medium: "Watercolor on paper", 
     size: "6 x 4 in", 
-    price: "₹1,600", 
+    price: "₹800", 
     status: "Available", 
     note: "A few words about this painting." 
   },
@@ -174,7 +184,7 @@ export const PAINTINGS = [
     image: "wash-basin.png", 
     medium: "Watercolor on paper", 
     size: "4.1 x 5.8 in", 
-    price: "₹1,400", 
+    price: "₹800", 
     status: "Available", 
     note: "A few words about this painting." 
   },
