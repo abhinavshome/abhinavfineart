@@ -45,6 +45,16 @@ export const PAINTINGS = [
     note: "A few words about this painting." 
   },
   { 
+    title: "Baby Elephant", 
+    category: "Animals", 
+    image: "baby-elephant.jpg", 
+    medium: "Watercolor on paper", 
+    size: "7 x 5 in", 
+    price: "₹1,800", 
+    status: "Available", 
+    note: "A few words about this painting." 
+  },
+  { 
     title: "Baby Cow", 
     category: "Animals", 
     image: "baby-cow.jpg", 
